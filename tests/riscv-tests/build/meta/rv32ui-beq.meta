@@ -1,0 +1,12 @@
+name=rv32ui-beq
+source=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests.upstream/isa/rv32ui/beq.S
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/elf/rv32ui-beq.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/bin/rv32ui-beq.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/dump/rv32ui-beq.dump
+tohost=0x00000400
+signature_begin=0x00000500
+signature_end=0x00000500
+signature_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/local/rv32ui-beq.signature.hex
+signature_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/axi/rv32ui-beq.signature.hex
+max_cycles=40000
+include_in_axi=0

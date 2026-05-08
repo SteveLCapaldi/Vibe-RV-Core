@@ -1,0 +1,12 @@
+name=rv32mi-sw-misaligned
+source=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests.upstream/isa/rv32mi/sw-misaligned.S
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/elf/rv32mi-sw-misaligned.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/bin/rv32mi-sw-misaligned.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/dump/rv32mi-sw-misaligned.dump
+tohost=0x00000300
+signature_begin=0x00000400
+signature_end=0x00000410
+signature_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/local/rv32mi-sw-misaligned.signature.hex
+signature_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/axi/rv32mi-sw-misaligned.signature.hex
+max_cycles=40000
+include_in_axi=0

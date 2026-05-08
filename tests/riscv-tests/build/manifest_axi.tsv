@@ -1,0 +1,7 @@
+rv32ui-simple	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32ui-simple.meta
+rv32ui-add	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32ui-add.meta
+rv32ui-jal	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32ui-jal.meta
+rv32ui-lw	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32ui-lw.meta
+rv32ui-sw	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32ui-sw.meta
+rv32mi-scall	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32mi-scall.meta
+rv32mi-lw-misaligned	/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/meta/rv32mi-lw-misaligned.meta

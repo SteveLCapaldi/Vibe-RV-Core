@@ -1,0 +1,12 @@
+name=rv32ui-bgeu
+source=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests.upstream/isa/rv32ui/bgeu.S
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/elf/rv32ui-bgeu.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/bin/rv32ui-bgeu.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/dump/rv32ui-bgeu.dump
+tohost=0x00000500
+signature_begin=0x00000600
+signature_end=0x00000600
+signature_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/local/rv32ui-bgeu.signature.hex
+signature_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/axi/rv32ui-bgeu.signature.hex
+max_cycles=40000
+include_in_axi=0

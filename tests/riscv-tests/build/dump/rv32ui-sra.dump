@@ -1,0 +1,565 @@
+
+/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/elf/rv32ui-sra.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text.init:
+
+00000000 <_start>:
+   0:	0500006f          	j	50 <reset_vector>
+
+00000004 <trap_vector>:
+   4:	34202f73          	csrr	t5,mcause
+   8:	00800f93          	li	t6,8
+   c:	03ff0863          	beq	t5,t6,3c <write_tohost>
+  10:	00900f93          	li	t6,9
+  14:	03ff0463          	beq	t5,t6,3c <write_tohost>
+  18:	00b00f93          	li	t6,11
+  1c:	03ff0063          	beq	t5,t6,3c <write_tohost>
+  20:	00000f13          	li	t5,0
+  24:	000f0463          	beqz	t5,2c <trap_vector+0x28>
+  28:	000f0067          	jr	t5
+  2c:	34202f73          	csrr	t5,mcause
+  30:	000f5463          	bgez	t5,38 <handle_exception>
+  34:	0040006f          	j	38 <handle_exception>
+
+00000038 <handle_exception>:
+  38:	00218193          	addi	gp,gp,2
+
+0000003c <write_tohost>:
+  3c:	00000f17          	auipc	t5,0x0
+  40:	6c3f2223          	sw	gp,1732(t5) # 700 <tohost>
+  44:	00000f17          	auipc	t5,0x0
+  48:	6c0f2023          	sw	zero,1728(t5) # 704 <tohost+0x4>
+  4c:	ff1ff06f          	j	3c <write_tohost>
+
+00000050 <reset_vector>:
+  50:	00000093          	li	ra,0
+  54:	00000113          	li	sp,0
+  58:	00000193          	li	gp,0
+  5c:	00000213          	li	tp,0
+  60:	00000293          	li	t0,0
+  64:	00000313          	li	t1,0
+  68:	00000393          	li	t2,0
+  6c:	00000413          	li	s0,0
+  70:	00000493          	li	s1,0
+  74:	00000513          	li	a0,0
+  78:	00000593          	li	a1,0
+  7c:	00000613          	li	a2,0
+  80:	00000693          	li	a3,0
+  84:	00000713          	li	a4,0
+  88:	00000793          	li	a5,0
+  8c:	00000813          	li	a6,0
+  90:	00000893          	li	a7,0
+  94:	00000913          	li	s2,0
+  98:	00000993          	li	s3,0
+  9c:	00000a13          	li	s4,0
+  a0:	00000a93          	li	s5,0
+  a4:	00000b13          	li	s6,0
+  a8:	00000b93          	li	s7,0
+  ac:	00000c13          	li	s8,0
+  b0:	00000c93          	li	s9,0
+  b4:	00000d13          	li	s10,0
+  b8:	00000d93          	li	s11,0
+  bc:	00000e13          	li	t3,0
+  c0:	00000e93          	li	t4,0
+  c4:	00000f13          	li	t5,0
+  c8:	00000f93          	li	t6,0
+  cc:	00000193          	li	gp,0
+  d0:	00000297          	auipc	t0,0x0
+  d4:	f3428293          	addi	t0,t0,-204 # 4 <trap_vector>
+  d8:	30529073          	csrw	mtvec,t0
+  dc:	00100513          	li	a0,1
+  e0:	01f51513          	slli	a0,a0,0x1f
+  e4:	00054c63          	bltz	a0,fc <reset_vector+0xac>
+  e8:	0ff0000f          	fence
+  ec:	00100193          	li	gp,1
+  f0:	05d00893          	li	a7,93
+  f4:	00000513          	li	a0,0
+  f8:	00000073          	ecall
+  fc:	00000297          	auipc	t0,0x0
+ 100:	01028293          	addi	t0,t0,16 # 10c <test_2>
+ 104:	34129073          	csrw	mepc,t0
+ 108:	30200073          	mret
+
+0000010c <test_2>:
+ 10c:	00200193          	li	gp,2
+ 110:	800005b7          	lui	a1,0x80000
+ 114:	00000613          	li	a2,0
+ 118:	40c5d733          	sra	a4,a1,a2
+ 11c:	800003b7          	lui	t2,0x80000
+ 120:	58771463          	bne	a4,t2,6a8 <fail>
+
+00000124 <test_3>:
+ 124:	00300193          	li	gp,3
+ 128:	800005b7          	lui	a1,0x80000
+ 12c:	00100613          	li	a2,1
+ 130:	40c5d733          	sra	a4,a1,a2
+ 134:	c00003b7          	lui	t2,0xc0000
+ 138:	56771863          	bne	a4,t2,6a8 <fail>
+
+0000013c <test_4>:
+ 13c:	00400193          	li	gp,4
+ 140:	800005b7          	lui	a1,0x80000
+ 144:	00700613          	li	a2,7
+ 148:	40c5d733          	sra	a4,a1,a2
+ 14c:	ff0003b7          	lui	t2,0xff000
+ 150:	54771c63          	bne	a4,t2,6a8 <fail>
+
+00000154 <test_5>:
+ 154:	00500193          	li	gp,5
+ 158:	800005b7          	lui	a1,0x80000
+ 15c:	00e00613          	li	a2,14
+ 160:	40c5d733          	sra	a4,a1,a2
+ 164:	fffe03b7          	lui	t2,0xfffe0
+ 168:	54771063          	bne	a4,t2,6a8 <fail>
+
+0000016c <test_6>:
+ 16c:	00600193          	li	gp,6
+ 170:	800005b7          	lui	a1,0x80000
+ 174:	00158593          	addi	a1,a1,1 # 80000001 <_end+0x7ffff801>
+ 178:	01f00613          	li	a2,31
+ 17c:	40c5d733          	sra	a4,a1,a2
+ 180:	fff00393          	li	t2,-1
+ 184:	52771263          	bne	a4,t2,6a8 <fail>
+
+00000188 <test_7>:
+ 188:	00700193          	li	gp,7
+ 18c:	800005b7          	lui	a1,0x80000
+ 190:	fff58593          	addi	a1,a1,-1 # 7fffffff <_end+0x7ffff7ff>
+ 194:	00000613          	li	a2,0
+ 198:	40c5d733          	sra	a4,a1,a2
+ 19c:	800003b7          	lui	t2,0x80000
+ 1a0:	fff38393          	addi	t2,t2,-1 # 7fffffff <_end+0x7ffff7ff>
+ 1a4:	50771263          	bne	a4,t2,6a8 <fail>
+
+000001a8 <test_8>:
+ 1a8:	00800193          	li	gp,8
+ 1ac:	800005b7          	lui	a1,0x80000
+ 1b0:	fff58593          	addi	a1,a1,-1 # 7fffffff <_end+0x7ffff7ff>
+ 1b4:	00100613          	li	a2,1
+ 1b8:	40c5d733          	sra	a4,a1,a2
+ 1bc:	400003b7          	lui	t2,0x40000
+ 1c0:	fff38393          	addi	t2,t2,-1 # 3fffffff <_end+0x3ffff7ff>
+ 1c4:	4e771263          	bne	a4,t2,6a8 <fail>
+
+000001c8 <test_9>:
+ 1c8:	00900193          	li	gp,9
+ 1cc:	800005b7          	lui	a1,0x80000
+ 1d0:	fff58593          	addi	a1,a1,-1 # 7fffffff <_end+0x7ffff7ff>
+ 1d4:	00700613          	li	a2,7
+ 1d8:	40c5d733          	sra	a4,a1,a2
+ 1dc:	010003b7          	lui	t2,0x1000
+ 1e0:	fff38393          	addi	t2,t2,-1 # ffffff <_end+0xfff7ff>
+ 1e4:	4c771263          	bne	a4,t2,6a8 <fail>
+
+000001e8 <test_10>:
+ 1e8:	00a00193          	li	gp,10
+ 1ec:	800005b7          	lui	a1,0x80000
+ 1f0:	fff58593          	addi	a1,a1,-1 # 7fffffff <_end+0x7ffff7ff>
+ 1f4:	00e00613          	li	a2,14
+ 1f8:	40c5d733          	sra	a4,a1,a2
+ 1fc:	000203b7          	lui	t2,0x20
+ 200:	fff38393          	addi	t2,t2,-1 # 1ffff <_end+0x1f7ff>
+ 204:	4a771263          	bne	a4,t2,6a8 <fail>
+
+00000208 <test_11>:
+ 208:	00b00193          	li	gp,11
+ 20c:	800005b7          	lui	a1,0x80000
+ 210:	fff58593          	addi	a1,a1,-1 # 7fffffff <_end+0x7ffff7ff>
+ 214:	01f00613          	li	a2,31
+ 218:	40c5d733          	sra	a4,a1,a2
+ 21c:	00000393          	li	t2,0
+ 220:	48771463          	bne	a4,t2,6a8 <fail>
+
+00000224 <test_12>:
+ 224:	00c00193          	li	gp,12
+ 228:	818185b7          	lui	a1,0x81818
+ 22c:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 230:	00000613          	li	a2,0
+ 234:	40c5d733          	sra	a4,a1,a2
+ 238:	818183b7          	lui	t2,0x81818
+ 23c:	18138393          	addi	t2,t2,385 # 81818181 <_end+0x81817981>
+ 240:	46771463          	bne	a4,t2,6a8 <fail>
+
+00000244 <test_13>:
+ 244:	00d00193          	li	gp,13
+ 248:	818185b7          	lui	a1,0x81818
+ 24c:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 250:	00100613          	li	a2,1
+ 254:	40c5d733          	sra	a4,a1,a2
+ 258:	c0c0c3b7          	lui	t2,0xc0c0c
+ 25c:	0c038393          	addi	t2,t2,192 # c0c0c0c0 <_end+0xc0c0b8c0>
+ 260:	44771463          	bne	a4,t2,6a8 <fail>
+
+00000264 <test_14>:
+ 264:	00e00193          	li	gp,14
+ 268:	818185b7          	lui	a1,0x81818
+ 26c:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 270:	00700613          	li	a2,7
+ 274:	40c5d733          	sra	a4,a1,a2
+ 278:	ff0303b7          	lui	t2,0xff030
+ 27c:	30338393          	addi	t2,t2,771 # ff030303 <_end+0xff02fb03>
+ 280:	42771463          	bne	a4,t2,6a8 <fail>
+
+00000284 <test_15>:
+ 284:	00f00193          	li	gp,15
+ 288:	818185b7          	lui	a1,0x81818
+ 28c:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 290:	00e00613          	li	a2,14
+ 294:	40c5d733          	sra	a4,a1,a2
+ 298:	fffe03b7          	lui	t2,0xfffe0
+ 29c:	60638393          	addi	t2,t2,1542 # fffe0606 <_end+0xfffdfe06>
+ 2a0:	40771463          	bne	a4,t2,6a8 <fail>
+
+000002a4 <test_16>:
+ 2a4:	01000193          	li	gp,16
+ 2a8:	818185b7          	lui	a1,0x81818
+ 2ac:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 2b0:	01f00613          	li	a2,31
+ 2b4:	40c5d733          	sra	a4,a1,a2
+ 2b8:	fff00393          	li	t2,-1
+ 2bc:	3e771663          	bne	a4,t2,6a8 <fail>
+
+000002c0 <test_17>:
+ 2c0:	01100193          	li	gp,17
+ 2c4:	818185b7          	lui	a1,0x81818
+ 2c8:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 2cc:	fc000613          	li	a2,-64
+ 2d0:	40c5d733          	sra	a4,a1,a2
+ 2d4:	818183b7          	lui	t2,0x81818
+ 2d8:	18138393          	addi	t2,t2,385 # 81818181 <_end+0x81817981>
+ 2dc:	3c771663          	bne	a4,t2,6a8 <fail>
+
+000002e0 <test_18>:
+ 2e0:	01200193          	li	gp,18
+ 2e4:	818185b7          	lui	a1,0x81818
+ 2e8:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 2ec:	fc100613          	li	a2,-63
+ 2f0:	40c5d733          	sra	a4,a1,a2
+ 2f4:	c0c0c3b7          	lui	t2,0xc0c0c
+ 2f8:	0c038393          	addi	t2,t2,192 # c0c0c0c0 <_end+0xc0c0b8c0>
+ 2fc:	3a771663          	bne	a4,t2,6a8 <fail>
+
+00000300 <test_19>:
+ 300:	01300193          	li	gp,19
+ 304:	818185b7          	lui	a1,0x81818
+ 308:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 30c:	fc700613          	li	a2,-57
+ 310:	40c5d733          	sra	a4,a1,a2
+ 314:	ff0303b7          	lui	t2,0xff030
+ 318:	30338393          	addi	t2,t2,771 # ff030303 <_end+0xff02fb03>
+ 31c:	38771663          	bne	a4,t2,6a8 <fail>
+
+00000320 <test_20>:
+ 320:	01400193          	li	gp,20
+ 324:	818185b7          	lui	a1,0x81818
+ 328:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 32c:	fce00613          	li	a2,-50
+ 330:	40c5d733          	sra	a4,a1,a2
+ 334:	fffe03b7          	lui	t2,0xfffe0
+ 338:	60638393          	addi	t2,t2,1542 # fffe0606 <_end+0xfffdfe06>
+ 33c:	36771663          	bne	a4,t2,6a8 <fail>
+
+00000340 <test_21>:
+ 340:	01500193          	li	gp,21
+ 344:	818185b7          	lui	a1,0x81818
+ 348:	18158593          	addi	a1,a1,385 # 81818181 <_end+0x81817981>
+ 34c:	fff00613          	li	a2,-1
+ 350:	40c5d733          	sra	a4,a1,a2
+ 354:	fff00393          	li	t2,-1
+ 358:	34771863          	bne	a4,t2,6a8 <fail>
+
+0000035c <test_22>:
+ 35c:	01600193          	li	gp,22
+ 360:	800005b7          	lui	a1,0x80000
+ 364:	00700613          	li	a2,7
+ 368:	40c5d5b3          	sra	a1,a1,a2
+ 36c:	ff0003b7          	lui	t2,0xff000
+ 370:	32759c63          	bne	a1,t2,6a8 <fail>
+
+00000374 <test_23>:
+ 374:	01700193          	li	gp,23
+ 378:	800005b7          	lui	a1,0x80000
+ 37c:	00e00613          	li	a2,14
+ 380:	40c5d633          	sra	a2,a1,a2
+ 384:	fffe03b7          	lui	t2,0xfffe0
+ 388:	32761063          	bne	a2,t2,6a8 <fail>
+
+0000038c <test_24>:
+ 38c:	01800193          	li	gp,24
+ 390:	00700593          	li	a1,7
+ 394:	40b5d5b3          	sra	a1,a1,a1
+ 398:	00000393          	li	t2,0
+ 39c:	30759663          	bne	a1,t2,6a8 <fail>
+
+000003a0 <test_25>:
+ 3a0:	01900193          	li	gp,25
+ 3a4:	00000213          	li	tp,0
+ 3a8:	800000b7          	lui	ra,0x80000
+ 3ac:	00700113          	li	sp,7
+ 3b0:	4020d733          	sra	a4,ra,sp
+ 3b4:	00070313          	mv	t1,a4
+ 3b8:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 3bc:	00200293          	li	t0,2
+ 3c0:	fe5214e3          	bne	tp,t0,3a8 <test_25+0x8>
+ 3c4:	ff0003b7          	lui	t2,0xff000
+ 3c8:	2e731063          	bne	t1,t2,6a8 <fail>
+
+000003cc <test_26>:
+ 3cc:	01a00193          	li	gp,26
+ 3d0:	00000213          	li	tp,0
+ 3d4:	800000b7          	lui	ra,0x80000
+ 3d8:	00e00113          	li	sp,14
+ 3dc:	4020d733          	sra	a4,ra,sp
+ 3e0:	00000013          	nop
+ 3e4:	00070313          	mv	t1,a4
+ 3e8:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 3ec:	00200293          	li	t0,2
+ 3f0:	fe5212e3          	bne	tp,t0,3d4 <test_26+0x8>
+ 3f4:	fffe03b7          	lui	t2,0xfffe0
+ 3f8:	2a731863          	bne	t1,t2,6a8 <fail>
+
+000003fc <test_27>:
+ 3fc:	01b00193          	li	gp,27
+ 400:	00000213          	li	tp,0
+ 404:	800000b7          	lui	ra,0x80000
+ 408:	01f00113          	li	sp,31
+ 40c:	4020d733          	sra	a4,ra,sp
+ 410:	00000013          	nop
+ 414:	00000013          	nop
+ 418:	00070313          	mv	t1,a4
+ 41c:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 420:	00200293          	li	t0,2
+ 424:	fe5210e3          	bne	tp,t0,404 <test_27+0x8>
+ 428:	fff00393          	li	t2,-1
+ 42c:	26731e63          	bne	t1,t2,6a8 <fail>
+
+00000430 <test_28>:
+ 430:	01c00193          	li	gp,28
+ 434:	00000213          	li	tp,0
+ 438:	800000b7          	lui	ra,0x80000
+ 43c:	00700113          	li	sp,7
+ 440:	4020d733          	sra	a4,ra,sp
+ 444:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 448:	00200293          	li	t0,2
+ 44c:	fe5216e3          	bne	tp,t0,438 <test_28+0x8>
+ 450:	ff0003b7          	lui	t2,0xff000
+ 454:	24771a63          	bne	a4,t2,6a8 <fail>
+
+00000458 <test_29>:
+ 458:	01d00193          	li	gp,29
+ 45c:	00000213          	li	tp,0
+ 460:	800000b7          	lui	ra,0x80000
+ 464:	00e00113          	li	sp,14
+ 468:	00000013          	nop
+ 46c:	4020d733          	sra	a4,ra,sp
+ 470:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 474:	00200293          	li	t0,2
+ 478:	fe5214e3          	bne	tp,t0,460 <test_29+0x8>
+ 47c:	fffe03b7          	lui	t2,0xfffe0
+ 480:	22771463          	bne	a4,t2,6a8 <fail>
+
+00000484 <test_30>:
+ 484:	01e00193          	li	gp,30
+ 488:	00000213          	li	tp,0
+ 48c:	800000b7          	lui	ra,0x80000
+ 490:	01f00113          	li	sp,31
+ 494:	00000013          	nop
+ 498:	00000013          	nop
+ 49c:	4020d733          	sra	a4,ra,sp
+ 4a0:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 4a4:	00200293          	li	t0,2
+ 4a8:	fe5212e3          	bne	tp,t0,48c <test_30+0x8>
+ 4ac:	fff00393          	li	t2,-1
+ 4b0:	1e771c63          	bne	a4,t2,6a8 <fail>
+
+000004b4 <test_31>:
+ 4b4:	01f00193          	li	gp,31
+ 4b8:	00000213          	li	tp,0
+ 4bc:	800000b7          	lui	ra,0x80000
+ 4c0:	00000013          	nop
+ 4c4:	00700113          	li	sp,7
+ 4c8:	4020d733          	sra	a4,ra,sp
+ 4cc:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 4d0:	00200293          	li	t0,2
+ 4d4:	fe5214e3          	bne	tp,t0,4bc <test_31+0x8>
+ 4d8:	ff0003b7          	lui	t2,0xff000
+ 4dc:	1c771663          	bne	a4,t2,6a8 <fail>
+
+000004e0 <test_32>:
+ 4e0:	02000193          	li	gp,32
+ 4e4:	00000213          	li	tp,0
+ 4e8:	800000b7          	lui	ra,0x80000
+ 4ec:	00000013          	nop
+ 4f0:	00e00113          	li	sp,14
+ 4f4:	00000013          	nop
+ 4f8:	4020d733          	sra	a4,ra,sp
+ 4fc:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 500:	00200293          	li	t0,2
+ 504:	fe5212e3          	bne	tp,t0,4e8 <test_32+0x8>
+ 508:	fffe03b7          	lui	t2,0xfffe0
+ 50c:	18771e63          	bne	a4,t2,6a8 <fail>
+
+00000510 <test_33>:
+ 510:	02100193          	li	gp,33
+ 514:	00000213          	li	tp,0
+ 518:	800000b7          	lui	ra,0x80000
+ 51c:	00000013          	nop
+ 520:	00000013          	nop
+ 524:	01f00113          	li	sp,31
+ 528:	4020d733          	sra	a4,ra,sp
+ 52c:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 530:	00200293          	li	t0,2
+ 534:	fe5212e3          	bne	tp,t0,518 <test_33+0x8>
+ 538:	fff00393          	li	t2,-1
+ 53c:	16771663          	bne	a4,t2,6a8 <fail>
+
+00000540 <test_34>:
+ 540:	02200193          	li	gp,34
+ 544:	00000213          	li	tp,0
+ 548:	00700113          	li	sp,7
+ 54c:	800000b7          	lui	ra,0x80000
+ 550:	4020d733          	sra	a4,ra,sp
+ 554:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 558:	00200293          	li	t0,2
+ 55c:	fe5216e3          	bne	tp,t0,548 <test_34+0x8>
+ 560:	ff0003b7          	lui	t2,0xff000
+ 564:	14771263          	bne	a4,t2,6a8 <fail>
+
+00000568 <test_35>:
+ 568:	02300193          	li	gp,35
+ 56c:	00000213          	li	tp,0
+ 570:	00e00113          	li	sp,14
+ 574:	800000b7          	lui	ra,0x80000
+ 578:	00000013          	nop
+ 57c:	4020d733          	sra	a4,ra,sp
+ 580:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 584:	00200293          	li	t0,2
+ 588:	fe5214e3          	bne	tp,t0,570 <test_35+0x8>
+ 58c:	fffe03b7          	lui	t2,0xfffe0
+ 590:	10771c63          	bne	a4,t2,6a8 <fail>
+
+00000594 <test_36>:
+ 594:	02400193          	li	gp,36
+ 598:	00000213          	li	tp,0
+ 59c:	01f00113          	li	sp,31
+ 5a0:	800000b7          	lui	ra,0x80000
+ 5a4:	00000013          	nop
+ 5a8:	00000013          	nop
+ 5ac:	4020d733          	sra	a4,ra,sp
+ 5b0:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 5b4:	00200293          	li	t0,2
+ 5b8:	fe5212e3          	bne	tp,t0,59c <test_36+0x8>
+ 5bc:	fff00393          	li	t2,-1
+ 5c0:	0e771463          	bne	a4,t2,6a8 <fail>
+
+000005c4 <test_37>:
+ 5c4:	02500193          	li	gp,37
+ 5c8:	00000213          	li	tp,0
+ 5cc:	00700113          	li	sp,7
+ 5d0:	00000013          	nop
+ 5d4:	800000b7          	lui	ra,0x80000
+ 5d8:	4020d733          	sra	a4,ra,sp
+ 5dc:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 5e0:	00200293          	li	t0,2
+ 5e4:	fe5214e3          	bne	tp,t0,5cc <test_37+0x8>
+ 5e8:	ff0003b7          	lui	t2,0xff000
+ 5ec:	0a771e63          	bne	a4,t2,6a8 <fail>
+
+000005f0 <test_38>:
+ 5f0:	02600193          	li	gp,38
+ 5f4:	00000213          	li	tp,0
+ 5f8:	00e00113          	li	sp,14
+ 5fc:	00000013          	nop
+ 600:	800000b7          	lui	ra,0x80000
+ 604:	00000013          	nop
+ 608:	4020d733          	sra	a4,ra,sp
+ 60c:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 610:	00200293          	li	t0,2
+ 614:	fe5212e3          	bne	tp,t0,5f8 <test_38+0x8>
+ 618:	fffe03b7          	lui	t2,0xfffe0
+ 61c:	08771663          	bne	a4,t2,6a8 <fail>
+
+00000620 <test_39>:
+ 620:	02700193          	li	gp,39
+ 624:	00000213          	li	tp,0
+ 628:	01f00113          	li	sp,31
+ 62c:	00000013          	nop
+ 630:	00000013          	nop
+ 634:	800000b7          	lui	ra,0x80000
+ 638:	4020d733          	sra	a4,ra,sp
+ 63c:	00120213          	addi	tp,tp,1 # 1 <_start+0x1>
+ 640:	00200293          	li	t0,2
+ 644:	fe5212e3          	bne	tp,t0,628 <test_39+0x8>
+ 648:	fff00393          	li	t2,-1
+ 64c:	04771e63          	bne	a4,t2,6a8 <fail>
+
+00000650 <test_40>:
+ 650:	02800193          	li	gp,40
+ 654:	00f00093          	li	ra,15
+ 658:	40105133          	sra	sp,zero,ra
+ 65c:	00000393          	li	t2,0
+ 660:	04711463          	bne	sp,t2,6a8 <fail>
+
+00000664 <test_41>:
+ 664:	02900193          	li	gp,41
+ 668:	02000093          	li	ra,32
+ 66c:	4000d133          	sra	sp,ra,zero
+ 670:	02000393          	li	t2,32
+ 674:	02711a63          	bne	sp,t2,6a8 <fail>
+
+00000678 <test_42>:
+ 678:	02a00193          	li	gp,42
+ 67c:	400050b3          	sra	ra,zero,zero
+ 680:	00000393          	li	t2,0
+ 684:	02709263          	bne	ra,t2,6a8 <fail>
+
+00000688 <test_43>:
+ 688:	02b00193          	li	gp,43
+ 68c:	40000093          	li	ra,1024
+ 690:	00001137          	lui	sp,0x1
+ 694:	80010113          	addi	sp,sp,-2048 # 800 <_end>
+ 698:	4020d033          	sra	zero,ra,sp
+ 69c:	00000393          	li	t2,0
+ 6a0:	00701463          	bne	zero,t2,6a8 <fail>
+ 6a4:	02301063          	bne	zero,gp,6c4 <pass>
+
+000006a8 <fail>:
+ 6a8:	0ff0000f          	fence
+ 6ac:	00018063          	beqz	gp,6ac <fail+0x4>
+ 6b0:	00119193          	slli	gp,gp,0x1
+ 6b4:	0011e193          	ori	gp,gp,1
+ 6b8:	05d00893          	li	a7,93
+ 6bc:	00018513          	mv	a0,gp
+ 6c0:	00000073          	ecall
+
+000006c4 <pass>:
+ 6c4:	0ff0000f          	fence
+ 6c8:	00100193          	li	gp,1
+ 6cc:	05d00893          	li	a7,93
+ 6d0:	00000513          	li	a0,0
+ 6d4:	00000073          	ecall
+ 6d8:	c0001073          	unimp
+ 6dc:	00000013          	nop
+ 6e0:	00000013          	nop
+ 6e4:	00000013          	nop
+ 6e8:	00000013          	nop
+ 6ec:	00000013          	nop
+ 6f0:	00000013          	nop
+ 6f4:	00000013          	nop
+ 6f8:	00000013          	nop
+ 6fc:	00000013          	nop
+
+Disassembly of section .tohost:
+
+00000700 <tohost>:
+ 700:	0000                	.insn	2, 0x0000
+ 702:	0000                	.insn	2, 0x0000
+ 704:	0000                	.insn	2, 0x0000
+ 706:	0000                	.insn	2, 0x0000
+
+00000708 <fromhost>:
+ 708:	0000                	.insn	2, 0x0000
+ 70a:	0000                	.insn	2, 0x0000
+ 70c:	0000                	.insn	2, 0x0000
+ 70e:	0000                	.insn	2, 0x0000

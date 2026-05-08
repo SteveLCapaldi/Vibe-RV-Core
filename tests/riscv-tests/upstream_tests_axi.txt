@@ -1,0 +1,7 @@
+rv32ui/simple
+rv32ui/add
+rv32ui/jal
+rv32ui/lw
+rv32ui/sw
+rv32mi/scall
+rv32mi/lw-misaligned

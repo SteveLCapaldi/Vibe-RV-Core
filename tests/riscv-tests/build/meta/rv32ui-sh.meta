@@ -1,0 +1,12 @@
+name=rv32ui-sh
+source=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests.upstream/isa/rv32ui/sh.S
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/elf/rv32ui-sh.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/bin/rv32ui-sh.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/dump/rv32ui-sh.dump
+tohost=0x00000700
+signature_begin=0x00000800
+signature_end=0x00000820
+signature_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/local/rv32ui-sh.signature.hex
+signature_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/signatures/axi/rv32ui-sh.signature.hex
+max_cycles=40000
+include_in_axi=0

@@ -1,0 +1,45 @@
+# Verilator build artifacts
+obj_dir_*/
+
+# Compiled object files
+*.o
+*.d
+*.a
+
+# Verilator generated files
+V*.mk
+V*.cpp
+V*.h
+V*.class
+V*.S
+V*__*
+V*_classes.mk
+
+# Simulation executables
+Vcore_top
+Vtb_*
+
+# Phase build directories
+phase/obj_dir_*/
+
+# IDE
+.vscode/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.swp
+*.swo
+*~
+*.bak
+
+# Large external dependencies (download/clone separately)
+tools/
+tests/riscv-arch-test.upstream/
+tests/riscv-arch-test.upstream.zip
+tests/riscv-tests.upstream/
+
+# Claude Code local settings
+.claude/

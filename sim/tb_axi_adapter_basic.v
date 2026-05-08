@@ -1,0 +1,85 @@
+`timescale 1ns / 1ps
+
+`include "core_params.vh"
+
+module tb_axi_adapter_basic (
+    input                 clk,
+    input                 rst_n,
+    input                 local_req_i,
+    input                 local_wen_i,
+    input  [31:0]         local_addr_i,
+    input  [31:0]         local_wdata_i,
+    input  [3:0]          local_wmask_i,
+    output                local_ready_o,
+    output [31:0]         local_rdata_o,
+    output                local_err_o,
+
+    output                axi_awvalid_o,
+    input                 axi_awready_i,
+    output [31:0]         axi_awaddr_o,
+    output [7:0]          axi_awlen_o,
+    output [2:0]          axi_awsize_o,
+    output [1:0]          axi_awburst_o,
+    output                axi_wvalid_o,
+    input                 axi_wready_i,
+    output [31:0]         axi_wdata_o,
+    output [3:0]          axi_wstrb_o,
+    output                axi_wlast_o,
+    input                 axi_bvalid_i,
+    output                axi_bready_o,
+    input  [1:0]          axi_bresp_i,
+    output                axi_arvalid_o,
+    input                 axi_arready_i,
+    output [31:0]         axi_araddr_o,
+    output [7:0]          axi_arlen_o,
+    output [2:0]          axi_arsize_o,
+    output [1:0]          axi_arburst_o,
+    input                 axi_rvalid_i,
+    output                axi_rready_o,
+    input  [31:0]         axi_rdata_i,
+    input  [1:0]          axi_rresp_i,
+    input                 axi_rlast_i
+);
+
+axi_adapter #(
+    .XLEN      (`RV_XLEN),
+    .READ_ONLY (1'b0)
+) u_axi_adapter (
+    .clk           (clk),
+    .rst_n         (rst_n),
+    .local_req_i   (local_req_i),
+    .local_wen_i   (local_wen_i),
+    .local_addr_i  (local_addr_i),
+    .local_wdata_i (local_wdata_i),
+    .local_wmask_i (local_wmask_i),
+    .local_ready_o (local_ready_o),
+    .local_rdata_o (local_rdata_o),
+    .local_err_o   (local_err_o),
+    .axi_awvalid_o (axi_awvalid_o),
+    .axi_awready_i (axi_awready_i),
+    .axi_awaddr_o  (axi_awaddr_o),
+    .axi_awlen_o   (axi_awlen_o),
+    .axi_awsize_o  (axi_awsize_o),
+    .axi_awburst_o (axi_awburst_o),
+    .axi_wvalid_o  (axi_wvalid_o),
+    .axi_wready_i  (axi_wready_i),
+    .axi_wdata_o   (axi_wdata_o),
+    .axi_wstrb_o   (axi_wstrb_o),
+    .axi_wlast_o   (axi_wlast_o),
+    .axi_bvalid_i  (axi_bvalid_i),
+    .axi_bready_o  (axi_bready_o),
+    .axi_bresp_i   (axi_bresp_i),
+    .axi_arvalid_o (axi_arvalid_o),
+    .axi_arready_i (axi_arready_i),
+    .axi_araddr_o  (axi_araddr_o),
+    .axi_arlen_o   (axi_arlen_o),
+    .axi_arsize_o  (axi_arsize_o),
+    .axi_arburst_o (axi_arburst_o),
+    .axi_rvalid_i  (axi_rvalid_i),
+    .axi_rready_o  (axi_rready_o),
+    .axi_rdata_i   (axi_rdata_i),
+    .axi_rresp_i   (axi_rresp_i),
+    .axi_rlast_i   (axi_rlast_i)
+);
+
+endmodule

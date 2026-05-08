@@ -1,0 +1,14 @@
+name=rv32i-I-I-or-00
+source=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test.upstream/tests/rv32i/I/I-or-00.S
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/elf/rv32i-I-I-or-00.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/bin/rv32i-I-I-or-00.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/dump/rv32i-I-I-or-00.dump
+tohost=0x0000c700
+signature_begin=0x0000c040
+signature_end=0x0000c690
+signature_dut_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/signatures/dut/local/rv32i-I-I-or-00.signature.hex
+signature_ref_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/signatures/ref/local/rv32i-I-I-or-00.signature.hex
+signature_dut_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/signatures/dut/axi/rv32i-I-I-or-00.signature.hex
+signature_ref_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-arch-test/build/signatures/ref/axi/rv32i-I-I-or-00.signature.hex
+max_cycles=200000
+include_in_axi=0

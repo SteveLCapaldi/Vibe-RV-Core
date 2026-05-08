@@ -1,0 +1,15 @@
+name=coremark-performance
+run_kind=performance
+iterations=1
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/elf/coremark-performance.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/bin/coremark-performance.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/dump/coremark-performance.dump
+tohost=0x00011970
+report=0x000108ec
+log_buffer=0x0001092c
+log_capacity=4096
+result_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/results/local/coremark-performance.result.txt
+result_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/results/axi/coremark-performance.result.txt
+log_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/logs/local/coremark-performance.log
+log_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/logs/axi/coremark-performance.log
+max_cycles=300000000

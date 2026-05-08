@@ -1,0 +1,153 @@
+
+/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/riscv-tests/build/elf/rv32ui-lui.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text.init:
+
+00000000 <_start>:
+   0:	0480006f          	j	48 <reset_vector>
+
+00000004 <trap_vector>:
+   4:	34202f73          	csrr	t5,mcause
+   8:	00800f93          	li	t6,8
+   c:	03ff0863          	beq	t5,t6,3c <write_tohost>
+  10:	00900f93          	li	t6,9
+  14:	03ff0463          	beq	t5,t6,3c <write_tohost>
+  18:	00b00f93          	li	t6,11
+  1c:	03ff0063          	beq	t5,t6,3c <write_tohost>
+  20:	00000f13          	li	t5,0
+  24:	000f0463          	beqz	t5,2c <trap_vector+0x28>
+  28:	000f0067          	jr	t5
+  2c:	34202f73          	csrr	t5,mcause
+  30:	000f5463          	bgez	t5,38 <handle_exception>
+  34:	0040006f          	j	38 <handle_exception>
+
+00000038 <handle_exception>:
+  38:	00218193          	addi	gp,gp,2
+
+0000003c <write_tohost>:
+  3c:	20302023          	sw	gp,512(zero) # 200 <tohost>
+  40:	20002223          	sw	zero,516(zero) # 204 <tohost+0x4>
+  44:	ff9ff06f          	j	3c <write_tohost>
+
+00000048 <reset_vector>:
+  48:	00000093          	li	ra,0
+  4c:	00000113          	li	sp,0
+  50:	00000193          	li	gp,0
+  54:	00000213          	li	tp,0
+  58:	00000293          	li	t0,0
+  5c:	00000313          	li	t1,0
+  60:	00000393          	li	t2,0
+  64:	00000413          	li	s0,0
+  68:	00000493          	li	s1,0
+  6c:	00000513          	li	a0,0
+  70:	00000593          	li	a1,0
+  74:	00000613          	li	a2,0
+  78:	00000693          	li	a3,0
+  7c:	00000713          	li	a4,0
+  80:	00000793          	li	a5,0
+  84:	00000813          	li	a6,0
+  88:	00000893          	li	a7,0
+  8c:	00000913          	li	s2,0
+  90:	00000993          	li	s3,0
+  94:	00000a13          	li	s4,0
+  98:	00000a93          	li	s5,0
+  9c:	00000b13          	li	s6,0
+  a0:	00000b93          	li	s7,0
+  a4:	00000c13          	li	s8,0
+  a8:	00000c93          	li	s9,0
+  ac:	00000d13          	li	s10,0
+  b0:	00000d93          	li	s11,0
+  b4:	00000e13          	li	t3,0
+  b8:	00000e93          	li	t4,0
+  bc:	00000f13          	li	t5,0
+  c0:	00000f93          	li	t6,0
+  c4:	00000193          	li	gp,0
+  c8:	00000297          	auipc	t0,0x0
+  cc:	f3c28293          	addi	t0,t0,-196 # 4 <trap_vector>
+  d0:	30529073          	csrw	mtvec,t0
+  d4:	00100513          	li	a0,1
+  d8:	01f51513          	slli	a0,a0,0x1f
+  dc:	00054c63          	bltz	a0,f4 <reset_vector+0xac>
+  e0:	0ff0000f          	fence
+  e4:	00100193          	li	gp,1
+  e8:	05d00893          	li	a7,93
+  ec:	00000513          	li	a0,0
+  f0:	00000073          	ecall
+  f4:	00000297          	auipc	t0,0x0
+  f8:	01028293          	addi	t0,t0,16 # 104 <test_2>
+  fc:	34129073          	csrw	mepc,t0
+ 100:	30200073          	mret
+
+00000104 <test_2>:
+ 104:	00200193          	li	gp,2
+ 108:	000000b7          	lui	ra,0x0
+ 10c:	00000393          	li	t2,0
+ 110:	04709a63          	bne	ra,t2,164 <fail>
+
+00000114 <test_3>:
+ 114:	00300193          	li	gp,3
+ 118:	fffff0b7          	lui	ra,0xfffff
+ 11c:	4010d093          	srai	ra,ra,0x1
+ 120:	80000393          	li	t2,-2048
+ 124:	04709063          	bne	ra,t2,164 <fail>
+
+00000128 <test_4>:
+ 128:	00400193          	li	gp,4
+ 12c:	7ffff0b7          	lui	ra,0x7ffff
+ 130:	4140d093          	srai	ra,ra,0x14
+ 134:	7ff00393          	li	t2,2047
+ 138:	02709663          	bne	ra,t2,164 <fail>
+
+0000013c <test_5>:
+ 13c:	00500193          	li	gp,5
+ 140:	800000b7          	lui	ra,0x80000
+ 144:	4140d093          	srai	ra,ra,0x14
+ 148:	80000393          	li	t2,-2048
+ 14c:	00709c63          	bne	ra,t2,164 <fail>
+
+00000150 <test_6>:
+ 150:	00600193          	li	gp,6
+ 154:	80000037          	lui	zero,0x80000
+ 158:	00000393          	li	t2,0
+ 15c:	00701463          	bne	zero,t2,164 <fail>
+ 160:	02301063          	bne	zero,gp,180 <pass>
+
+00000164 <fail>:
+ 164:	0ff0000f          	fence
+ 168:	00018063          	beqz	gp,168 <fail+0x4>
+ 16c:	00119193          	slli	gp,gp,0x1
+ 170:	0011e193          	ori	gp,gp,1
+ 174:	05d00893          	li	a7,93
+ 178:	00018513          	mv	a0,gp
+ 17c:	00000073          	ecall
+
+00000180 <pass>:
+ 180:	0ff0000f          	fence
+ 184:	00100193          	li	gp,1
+ 188:	05d00893          	li	a7,93
+ 18c:	00000513          	li	a0,0
+ 190:	00000073          	ecall
+ 194:	c0001073          	unimp
+ 198:	00000013          	nop
+ 19c:	00000013          	nop
+ 1a0:	00000013          	nop
+ 1a4:	00000013          	nop
+ 1a8:	00000013          	nop
+ 1ac:	00000013          	nop
+ 1b0:	00000013          	nop
+ 1b4:	00000013          	nop
+
+Disassembly of section .tohost:
+
+00000200 <tohost>:
+ 200:	0000                	.insn	2, 0x0000
+ 202:	0000                	.insn	2, 0x0000
+ 204:	0000                	.insn	2, 0x0000
+ 206:	0000                	.insn	2, 0x0000
+
+00000208 <fromhost>:
+ 208:	0000                	.insn	2, 0x0000
+ 20a:	0000                	.insn	2, 0x0000
+ 20c:	0000                	.insn	2, 0x0000
+ 20e:	0000                	.insn	2, 0x0000

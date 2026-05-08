@@ -1,0 +1,7 @@
+rv32i/I/I-add-00.S
+rv32i/I/I-addi-00.S
+rv32i/I/I-fence-00.S
+rv32i/I/I-jal-00.S
+rv32i/I/I-lw-00.S
+rv32i/I/I-sw-00.S
+rv32i/Zicsr/Zicsr-csrrw-00.S

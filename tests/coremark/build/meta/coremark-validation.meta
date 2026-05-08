@@ -1,0 +1,15 @@
+name=coremark-validation
+run_kind=validation
+iterations=1
+elf=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/elf/coremark-validation.elf
+bin=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/bin/coremark-validation.bin
+dump=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/dump/coremark-validation.dump
+tohost=0x00011970
+report=0x000108f4
+log_buffer=0x00010934
+log_capacity=4096
+result_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/results/local/coremark-validation.result.txt
+result_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/results/axi/coremark-validation.result.txt
+log_local=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/logs/local/coremark-validation.log
+log_axi=/mnt/c/Users/Steve.L.Capaladi/Desktop/RV_Core_V1/tests/coremark/build/logs/axi/coremark-validation.log
+max_cycles=300000000
