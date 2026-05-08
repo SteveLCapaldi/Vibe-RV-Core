@@ -1,3 +1,7 @@
+# Why VIBE
+这个repo的代码是本人无聊的时候拿Codex用不完的token跑的项目，用来测试Codex的RTL水平以及他是否能访问WSL。
+This repo is created by Codex fully to test its availability in RTL coding and Windows WSL accessing.
+Refer to other RV open source repos for project study cases.
 # Vibe RV Core
 
 A clean, modular, verification-ready **32-bit RISC-V single-cycle processor core** designed for education, experimentation, and small prototype scenarios.
